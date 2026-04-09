@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/popup.css">
+  <title>Sentinel AI</title>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SENTINEL</h1>
+      <span class="version">v2.0</span>
+    </header>
+
+    <div class="actions">
+      <button id="analyzeBtn" class="btn primary">Analyze Page</button>
+    </div>
+
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <p>Analyzing phrasing and tactics...</p>
+    </div>
+
+    <div id="error" class="hidden" style="color:var(--manipulative-color); font-size: 0.85rem; padding: 8px; text-align: center; background: rgba(239, 68, 68, 0.1); border-radius: 4px; margin-bottom: 12px;"></div>
+
+    <div id="results" class="hidden">
+      
+      <div class="score-card" id="scoreCard">
+        <div class="score-header">
+          <div class="score-value" id="emsScore">--</div>
+          <div class="score-label">EMS <span id="confidenceBadge" class="badge">Medium</span></div>
+        </div>
+        <div class="verdict" id="verdictText">--</div>
+        <div class="emotion">Primary Emotion: <span id="emotionDetected">--</span></div>
+
+        <div id="viralRiskRow" class="hidden" 
+             style="margin-top: 8px; 
+                    font-size: 0.82rem; 
+                    color: var(--text-secondary);
+                    text-align: center;">
+          Viral Risk: 
+          <span id="viralRiskScore" 
+                style="font-weight: 700;">--</span>
+          <span id="viralRiskIcon"></span>
+        </div>
+
+        <div id="forwardBaitBanner" class="hidden"
+             style="margin-top: 8px;
+                    background: rgba(245,158,11,0.15);
+                    border: 1px solid #f59e0b;
+                    border-radius: 4px;
+                    padding: 6px 10px;
+                    font-size: 0.8rem;
+                    color: #f59e0b;
+                    text-align: center;">
+          📲 Engineered to go viral on WhatsApp
+        </div>
+      </div>
+
+      <div id="counterNarrativeCard" class="card blue-card hidden">
+        <h3>What this likely means:</h3>
+        <p id="counterNarrativeText">--</p>
+      </div>
+
+      <div id="radarCard" class="hidden"
+           style="margin-bottom: 12px;
+                  background: var(--panel-bg);
+                  border: 1px solid var(--border-color);
+                  border-radius: 8px;
+                  padding: 12px;">
+        <p style="font-size: 0.75rem;
+                   text-align: center;
+                   color: var(--text-secondary);
+                   margin: 0 0 8px 0;
+                   letter-spacing: 1px;
+                   text-transform: uppercase;">
+          Manipulation DNA Fingerprint
+        </p>
+        <canvas id="radarChart" 
+                style="max-height: 200px;">
+        </canvas>
+      </div>
+
+      <div class="collapsible">
+        <button class="collapsible-btn" id="sourceBtn">Source Profile <span id="sourceIndicator">&#9660;</span></button>
+        <div class="collapsible-content" id="sourceContent">
+          <p><strong>Account:</strong> <span id="accountName">Unknown</span></p>
+          <p><strong>Credibility Tier:</strong> <span id="credibilityTier">--</span></p>
+          <p><strong>Average EMS:</strong> <span id="averageEms">--</span></p>
+          <p><strong>Dominant Tactic:</strong> <span id="dominantTactic">--</span></p>
+        </div>
+      </div>
+
+      <div class="collapsible">
+        <button class="collapsible-btn" id="reasoningBtn">Reasoning & Tactics <span id="reasoningIndicator">&#9660;</span></button>
+        <div class="collapsible-content" id="reasoningContent">
+          <p id="reasoningText">--</p>
+          <div class="tactics-list">
+            <strong>Detected Tactics:</strong>
+            <ul id="tacticsList"></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="../js/chart.min.js"></script>
+  <script src="../js/popup.js"></script>
+</body>
+</html>
